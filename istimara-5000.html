@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>استمارة المنحة المدرسية - نسخة A4 دقيقة</title>
+<style>
+    @import url('https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&display=swap');
+
+    /* إعدادات الصفحة الأساسية */
+    body { background-color: #525659; margin: 0; padding: 0; font-family: 'Amiri', serif; -webkit-print-color-adjust: exact; }
+
+    .page {
+        background-color: white;
+        width: 210mm;
+        height: 297mm; /* طول A4 الموحد */
+        margin: 10px auto;
+        padding: 10mm 15mm; /* تقليل الهوامش لضمان الاحتواء */
+        box-sizing: border-box;
+        position: relative;
+        color: #000;
+        overflow: hidden; /* لمنع أي عنصر من تخطي الصفحة */
+    }
+
+    h1 { text-align: center; font-size: 16pt; font-weight: bold; margin: 0 0 5px 0; }
+
+    /* ترويسة الولاية والدائرة */
+    .top-info { text-align: right; margin-bottom: 10px; font-size: 11pt; }
+    .top-info div { display: flex; align-items: center; margin-bottom: 2px; }
+    .top-info span { white-space: nowrap; margin-left: 5px; }
+
+    .form-title { 
+        text-align: center; font-size: 13pt; font-weight: bold; 
+        border: 2px solid #000; padding: 4px 20px; 
+        width: fit-content; margin: 0 auto 10px auto; 
+    }
+
+    .main-box { border: 1px solid #000; padding: 8px 12px; margin-bottom: 8px; position: relative; }
+    .section-header { font-weight: bold; margin-bottom: 5px; display: block; text-decoration: underline; font-size: 11pt; }
+
+    .row { display: flex; align-items: baseline; margin-bottom: 4px; width: 100%; }
+    .label { white-space: nowrap; margin-left: 8px; font-size: 10.5pt; }
+
+    /* حقول الإدخال */
+    input[type="text"] {
+        border: none;
+        border-bottom: 1px dotted #000;
+        background: transparent;
+        font-family: inherit;
+        font-size: 11pt;
+        font-weight: bold;
+        outline: none;
+        padding: 0 5px;
+        flex-grow: 1;
+    }
+
+    /* المربعات التفاعلية */
+    .box-square {
+        appearance: none;
+        -webkit-appearance: none;
+        width: 14px;
+        height: 14px;
+        border: 1px solid #000;
+        display: inline-block;
+        margin: 0 5px;
+        cursor: pointer;
+        background: #fff;
+        position: relative;
+        vertical-align: middle;
+    }
+    .box-square:checked::before {
+        content: "X";
+        position: absolute;
+        top: -2px;
+        left: 2px;
+        font-size: 12px;
+        font-weight: bold;
+    }
+
+    /* أحجام الحقول */
+    .w-xs { width: 50px !important; flex-grow: 0 !important; }
+    .w-sm { width: 100px !important; flex-grow: 0 !important; }
+    .w-md { width: 180px !important; flex-grow: 0 !important; }
+
+    .director-approval { 
+        margin-top: 5px; text-align: center; width: 250px; 
+        float: left; font-weight: bold; font-size: 9.5pt; line-height: 1.2; 
+    }
+
+    .legal-text { 
+        font-weight: bold; font-size: 9.5pt; text-align: justify; 
+        line-height: 1.3; margin: 8px 0; 
+    }
+
+    .print-btn {
+        position: fixed; top: 20px; left: 20px; background: #28a745; 
+        color: white; border: none; padding: 12px 24px; cursor: pointer; 
+        border-radius: 5px; font-weight: bold; z-index: 100;
+    }
+
+    /* إعدادات الطباعة */
+    @media print {
+        @page { size: A4; margin: 0; }
+        body { background: none; padding: 0; }
+        .page { margin: 0; border: none; width: 210mm; height: 297mm; padding: 10mm 15mm; }
+        .print-btn { display: none; }
+        input::placeholder { color: transparent; }
+    }
+</style>
+</head>
+<body>
+
+<button class="print-btn" onclick="window.print()">🖨️ طباعة الاستمارة</button>
+
+<div class="page">
+    <h1>الجمهورية الجزائرية الديمقراطية الشعبية</h1>
+
+    <div class="top-info">
+        <div><span>ولاية :</span> <input type="text" class="w-md"></div>
+        <div><span>دائرة :</span> <input type="text" class="w-md"></div>
+        <div><span>بلدية :</span> <input type="text" class="w-md"></div>
+    </div>
+
+    <div class="form-title">استمارة طلب الاستفادة من المنحة المدرسية الخاصة</div>
+
+    <div class="main-box" style="padding-bottom: 50px;">
+        <span class="section-header">معلومات خاصة بالتلميذ:</span>
+        <div class="row">
+            <span class="label">المؤسسة العمومية للتربية والتعليم:</span>
+            <input type="text">
+        </div>
+        <div class="row">
+            <span class="label">السنة الدراسية:</span> <input type="text" class="w-sm" value="2025 / 2026">
+            <span class="label" style="margin-right: 20px;">المستوى الدراسي:</span> <input type="text" class="w-sm">
+        </div>
+        <div class="row">
+            <span class="label">لقب وإسم التلميذ المستفيد:</span> <input type="text">
+        </div>
+        <div class="row">
+            <span class="label">إبن:</span> <input type="text" class="w-md">
+            <span class="label" style="margin-right: 15px;">و:</span> <input type="text" class="w-md">
+        </div>
+        <div class="row">
+            <span class="label">تاريخ ومكان الإزدياد:</span> <input type="text" class="w-md">
+            <span class="label" style="margin-right: 15px;">بـ:</span> <input type="text" class="w-md">
+        </div>
+        <div class="row">
+            <span class="label">رقم التعريف المدرسي:</span> <input type="text" class="w-md">
+        </div>
+        <div class="director-approval"> مصادقة مدير المؤسسة العمومية للتربية والتعليم/<br>المؤسسة العمومية للتربية والتعليم المتخصصة </div>
+    </div>
+
+    <div class="main-box">
+        <span class="section-header">معلومات خاصة بوالدي / وصي التلميذ:</span>
+        <div class="row">
+            <span class="label">ولي التلميذ</span> <input type="checkbox" class="box-square">
+            <span class="label" style="margin-right: 15px;">وصي التلميذ</span> <input type="checkbox" class="box-square">
+            <span class="label" style="margin-right: 30px;">وثيقة إسناد الوصاية:</span> <input type="text" class="w-md">
+        </div>
+        <div class="row"><span class="label">إسم ولقب ولي / وصي التلميذ:</span> <input type="text"></div>
+        <div class="row"><span class="label">تاريخ ومكان ميلاد الولي أو وصي التلميذ:</span> <input type="text"></div>
+        <div class="row"><span class="label">العنوان:</span> <input type="text"></div>
+        <div class="row"><span class="label">رقم التعريف الوطني (NIN) لولي التلميذ:</span> <input type="text"></div>
+        <div class="row"><span class="label">رقم التعريف الوطني (NIN) لأم التلميذ:</span> <input type="text"></div>
+        <div class="row"><span class="label">رقم التعريف الوطني (NIN) لوصي التلميذ:</span> <input type="text"></div>
+        <div class="row"><span class="label">رقم الحساب البريدي الجاري (CCP):</span> <input type="text"></div>
+        <div class="row"><span class="label">رقم الضمان الاجتماعي لولي التلميذ:</span> <input type="text"></div>
+        <div class="row"><span class="label">رقم الضمان الاجتماعي لأم التلميذ:</span> <input type="text"></div>
+        <div class="row"><span class="label">رقم الضمان الاجتماعي لوصي التلميذ:</span> <input type="text"></div>
+
+        <div class="row" style="margin-top: 5px;"><strong>الفئة الاجتماعية (ضع علامة X):</strong></div>
+        <div class="row"><input type="checkbox" class="box-square"><span class="label">عائلة معوزة لا يتوفر الوالدان/الوصي على أي دخل</span></div>
+        <div class="row"><input type="checkbox" class="box-square"><span class="label">الدخل الشهري للوالدين يقل أو يساوي الأجر الوطني الأدنى المضمون</span></div>
+        
+        <div class="row" style="margin-top: 2px;">
+            <span class="label">معلومات أخرى:</span> <input type="text">
+            <span class="label" style="margin-right: 15px;">عدد الأبناء المتمدرسين:</span> <input type="text" class="w-xs">
+        </div>
+
+        <div class="legal-text">
+            أصرح بشرفي بصحة المعلومات، وبموافقتي الصريحة على معالجة معطياتي ذات الطابع الشخصي طبقا لأحكام القانون رقم 18-07 المؤرخ في 10 يونيو سنة 2018.
+        </div>
+
+        <div class="row">
+            <span class="label">رقم بطاقة الهوية البيومترية:</span> <input type="text" class="w-md">
+        </div>
+        <div style="display: flex; justify-content: space-between; margin-top: 5px;">
+            <div>
+                <span class="label">بتاريخ:</span> <input type="text" class="w-sm">
+                <span class="label" style="margin-right: 5px;">عن:</span> <input type="text" class="w-sm">
+            </div>
+            <div style="text-align: center; width: 180px;"><strong>إمضاء ولي / وصي التلميذ</strong></div>
+        </div>
+    </div>
+</div>
+
+</body>
+</html>
